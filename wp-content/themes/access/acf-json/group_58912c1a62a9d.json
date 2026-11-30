@@ -126,6 +126,7 @@
                 "id": ""
             },
             "wpml_cf_preferences": 1,
+            "show_in_rest": 1,
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -146,7 +147,7 @@
                 "class": "",
                 "id": ""
             },
-            "show_in_rest": 0,
+            "show_in_rest": 1,
             "relevanssi_exclude": 0,
             "wpml_cf_preferences": 0,
             "default_value": "",
@@ -287,6 +288,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -347,6 +349,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -450,6 +453,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -636,6 +640,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -656,6 +661,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -676,6 +682,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "placeholder": ""
         },
@@ -693,6 +700,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -713,6 +721,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -798,6 +807,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "placeholder": ""
         },
@@ -815,6 +825,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -835,6 +846,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "maxlength": "",
             "placeholder": "",
@@ -855,6 +867,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "default_value": "",
             "placeholder": ""
         },
@@ -872,6 +885,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -991,6 +1005,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -1011,6 +1026,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -1031,6 +1047,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -1051,6 +1068,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
@@ -1071,6 +1089,7 @@
                 "class": "",
                 "id": ""
             },
+            "show_in_rest": 1,
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 0,
