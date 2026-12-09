@@ -9,19 +9,15 @@
 namespace Controller;
 
 use Timber;
-use TimberSite;
-use TimberMenu;
 
-class Site extends TimberSite {
+class Site {
   /**
    * Constructor
    */
   public function __construct() {
     require_once __dir__ . '/alert.php';
 
-    add_filter('timber_context', array($this, 'addToContext'));
-
-    parent::__construct();
+    add_filter('timber/context', array($this, 'addToContext'));
   }
 
   /**
@@ -83,20 +79,20 @@ class Site extends TimberSite {
      * Add Menus
      */
 
-    $context['header_menu'] = new TimberMenu('header-menu');
+    $context['header_menu'] = Timber::get_menu('header-menu');
 
     if ($context['a_b_testing_on'] and $context['variant'] == 'b') {
-      $header_menu_b = new TimberMenu('header-menu-b');
+      $header_menu_b = Timber::get_menu('header-menu-b');
       if ($header_menu_b) {
         $context['header_menu'] = $header_menu_b;
       }
     }
 
-    $context['footer_get_help_now_menu'] = new TimberMenu('get-help-now');
+    $context['footer_get_help_now_menu'] = Timber::get_menu('get-help-now');
 
-    $context['footer_programs_menu'] = new TimberMenu('programs');
+    $context['footer_programs_menu'] = Timber::get_menu('programs');
 
-    $context['footer_about_access_nyc_menu'] = new TimberMenu('about-access-nyc');
+    $context['footer_about_access_nyc_menu'] = Timber::get_menu('about-access-nyc');
 
     /**
      * Gets object containing all program categories
