@@ -108,4 +108,3 @@ class Alert extends Timber\Post {
 
   const ITEMSCOPE_COVID = 'SpecialAnnouncement';
 }
-
