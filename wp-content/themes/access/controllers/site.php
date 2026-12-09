@@ -109,11 +109,11 @@ class Site {
     }, Timber::get_posts(array(
       'post_type' => 'alert',
       'posts_per_page' => -1
-    )));
+    ))->to_array());
 
     // Get the first alert that is set to site wide
     $alerts = array_filter($alerts, function($p) {
-      return (empty($p->custom['alert_sitewide'])) ? false : $p->custom['alert_sitewide'];
+      return (empty($p->meta('alert_sitewide'))) ? false : $p->meta('alert_sitewide');
     });
 
     $context['alert_sitewide'] = reset($alerts);

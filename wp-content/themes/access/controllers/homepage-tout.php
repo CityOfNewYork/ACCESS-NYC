@@ -57,16 +57,16 @@ class HomepageTout extends Timber\Post {
    */
   public function getStatus() {
     $status = array(
-      'type' => $this->custom['tout_status_type'],
-      'text' => $this->custom['tout_status']
+      'type' => $this->meta('tout_status_type'),
+      'text' => $this->meta('tout_status')
     );
 
-    $clear = strtotime($this->custom['tout_status_clear_date']);
+    $clear = strtotime($this->meta('tout_status_clear_date'));
 
     $date = new DateTime('now', new DateTimeZone('America/New_York'));
     $now = $date->getTimestamp() + $date->getOffset();
 
-    if ($this->custom['tout_status'] && !$clear) {
+    if ($this->meta('tout_status') && !$clear) {
       return $status;
     }
 

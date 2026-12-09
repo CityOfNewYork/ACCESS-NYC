@@ -14,8 +14,21 @@ use SMNYC;
 use Timber;
 use DateTime;
 use DateTimeZone;
+use Timber\Post;
+use WP_Post;
 
-class Programs extends Timber\Post {
+class Programs extends Post {
+  /**
+   * {@inheritDoc}
+   */
+  public static function build(WP_Post $wp_post): self {
+    /** @var self $post */
+    $post = parent::build($wp_post);
+    $post->initialize();
+
+    return $post;
+  }
+
   /**
    * Constructor
    *
@@ -28,6 +41,15 @@ class Programs extends Timber\Post {
       parent::__construct();
     }
 
+    $this->initialize();
+
+    return $this;
+  }
+
+  /**
+   * Set computed properties after the post is loaded.
+   */
+  protected function initialize() {
     $this->setGovernmentAgency();
 
     /**
@@ -68,8 +90,6 @@ class Programs extends Timber\Post {
         $web_share_text : strip_tags($this->custom['brief_excerpt']),
       'url' => wp_get_shortlink()
     );
-
-    return $this;
   }
 
   /**
@@ -104,7 +124,7 @@ class Programs extends Timber\Post {
   public function getCategory() {
     return array(
       'slug' => $this->getCategorySlug(),
-      'name' => $this->terms('programs')[0]->name
+      'name' => $this->terms('programs')[0]->name,
     );
   }
 

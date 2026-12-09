@@ -65,7 +65,7 @@ class Alert extends Timber\Post {
    */
   public function getStatus() {
     return array(
-      'type' => $this->custom['alert_color']
+      'type' => $this->meta('alert_color'),
     );
   }
 
@@ -108,3 +108,4 @@ class Alert extends Timber\Post {
 
   const ITEMSCOPE_COVID = 'SpecialAnnouncement';
 }
+
