@@ -32,7 +32,7 @@
     "nyco/wp-send-me-nyc": "^1",
     "nyco/wp-stat-collector": "^v0.0",
     "sleiman/airtable-php": "^2",
-    "timber/timber": "^1",
+    "timber/timber": "^2.0",
     "wpackagist-plugin/aryo-activity-log": "*",
     "wpackagist-plugin/enable-media-replace": "*",
     "wpackagist-plugin/wp-bitly": "2.7.4",
