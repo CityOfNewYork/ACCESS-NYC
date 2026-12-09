@@ -8,4 +8,4 @@
  * Author URI: nyc.gov/opportunity
  */
 
-new Timber\Timber();
+Timber\Timber::init();
