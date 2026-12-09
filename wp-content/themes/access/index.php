@@ -110,7 +110,7 @@ if (is_home()) {
   }, Timber::get_posts(array(
     'post_type' => 'homepage_tout',
     'numberposts' => 4
-  )));
+  ))->to_array());
 
   /**
    * Get the latest date of touts
@@ -131,7 +131,7 @@ if (is_home()) {
   // Featured Programs
   $context['featured_programs'] = array_map(function($id) {
     return new Controller\Programs($id);
-  }, $context['post']->custom['featured_programs']);
+  }, $context['post']->meta('featured_programs'));
 
   /**
    * Add to Schema
