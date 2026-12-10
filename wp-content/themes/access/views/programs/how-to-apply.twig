@@ -20,7 +20,7 @@
   {% set accordions = [] %}
 
   {% for section in sections %}
-    {% if post.get_field(section) %}
+    {% if post.meta(section) %}
       {% set accordions = accordions|merge([section]) %}
     {% endif %}
   {% endfor %}
@@ -31,7 +31,7 @@
         id: accordion|replace({'_': '-'}),
         active: loop.index == 1 ? true : false,
         header: __('Apply online', 'accessnyc-program-detail'),
-        body: '<span>' ~ post.get_field(accordion) ~ '</span>',
+        body: '<span>' ~ post.meta(accordion) ~ '</span>',
         cta: post.apply_online_call_to_action ? {
           target: '_blank',
           rel: 'noopener noreferrer',
@@ -46,7 +46,7 @@
         id: accordion|replace({'_': '-'}),
         active: loop.index == 1 ? true : false,
         header: __('Apply by mail', 'accessnyc-program-detail'),
-        body: '<span>' ~ post.get_field(accordion) ~ '</span>',
+        body: '<span>' ~ post.meta(accordion) ~ '</span>',
         cta: post.apply_by_mail_call_to_action ? {
           target: '_blank',
           rel: 'noopener noreferrer',
@@ -61,9 +61,9 @@
         id: accordion|replace({'_': '-'}),
         active: loop.index == 1 ? true : false,
         header: __('Apply by phone', 'accessnyc-program-detail'),
-        body: (post.get_field(accordion) and post.get_field('phone_numbers')) ?
-          '<span>' ~ post.get_field(accordion) ~ '</span>' ~ '<span>' ~ post.get_field('phone_numbers') ~ '</span>' :
-          '<span>' ~ post.get_field(accordion) ~ '</span>',
+        body: (post.meta(accordion) and post.meta('phone_numbers')) ?
+          '<span>' ~ post.meta(accordion) ~ '</span>' ~ '<span>' ~ post.meta('phone_numbers') ~ '</span>' :
+          '<span>' ~ post.meta(accordion) ~ '</span>',
         cta: false
       } %}
     {% endif %}
@@ -73,7 +73,7 @@
         id: accordion|replace({'_': '-'}),
         active: loop.index == 1 ? true : false,
         header: __('Apply in person', 'accessnyc-program-detail'),
-        body: '<span>' ~ post.get_field(accordion) ~ '</span>',
+        body: '<span>' ~ post.meta(accordion) ~ '</span>',
         cta: (post.office_locations_url and post.apply_in_person_call_to_action) ? {
           target: '_blank',
           rel: 'noopener noreferrer',

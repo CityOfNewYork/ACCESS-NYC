@@ -4,12 +4,12 @@
   </header>
 
   <div class="type-exposition">
-    {{ post.get_field('program_description') }}
+    {{ post.meta('program_description') }}
   </div>
 
   {% if post.heads_up | length %}
   <div id="how-it-works__checklist" class="o-content mb-4">
-    {{ post.get_field('field_58912c1a8a81b')|add_ul_margin|add_anyc_table_formatted }} {# heads_up #}
+    {{ post.meta('field_58912c1a8a81b')|add_ul_margin|add_anyc_table_formatted }} {# heads_up #}
   </div>
 
   {% endif %}
@@ -33,8 +33,8 @@
         'field_58912c1a8a9ba',
         'field_58912c1a8a984'
       ] %}
-      {% if post.get_field(method) %}
-      <div>{{ post.get_field(method) }}</div>
+      {% if post.meta(method) %}
+      <div>{{ post.meta(method) }}</div>
       {% endif %}
       {% endfor %}
     </div>

@@ -11,6 +11,8 @@
 
 namespace RestPreparePosts;
 
+use Timber\Timber;
+
 /**
  * Functions for preparing posts for the WP Rest API
  */
@@ -126,12 +128,13 @@ class RestPreparePosts {
       return null;
     }
 
-    $cntrlClass = "Controller\\" . $class;
+    $cntrlPost = Timber::get_post($id);
 
-    $cntrlPost = new $cntrlClass($id);
+    if (!$cntrlPost || !method_exists($cntrlPost, 'showInRest')) {
+      return null;
+    }
 
-    return (method_exists($cntrlPost, 'showInRest')) ?
-      $cntrlPost->showInRest() : null;
+    return $cntrlPost->showInRest();
   }
 
   /**

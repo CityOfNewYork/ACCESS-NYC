@@ -68,7 +68,7 @@ class EmailMe extends ContactMe {
     }
 
     // Render Timber template
-    $context = Timber::get_context();
+    $context = Timber::context();
     $context['post'] = new Controller\SmnycEmail($id);
     $html = Timber::compile($context['post']->templates(), $context);
 

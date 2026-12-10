@@ -69,7 +69,7 @@ add_filter('wp_resource_hints', function($urls, $relation_type) {
  * Context
  */
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 preload_fonts($context['language_code']);
 

@@ -90,7 +90,7 @@ class HomepageTout extends Timber\Post {
         'name' => $this->tout_title,
         'newsUpdatesAndGuidelines' => $this->link_url,
         'datePosted' => $this->post_modified,
-        'expires' => $this->custom['tout_status_clear_date'],
+        'expires' => $this->meta('tout_status_clear_date'),
         'text' => $this->link_text,
         'category' => 'https://www.wikidata.org/wiki/Q81068910',
         'spatialCoverage' => [

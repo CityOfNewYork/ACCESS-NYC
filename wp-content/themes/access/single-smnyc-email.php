@@ -13,7 +13,7 @@ require_once ACCESS\controller('smnyc-email');
  * Context
  */
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 $context['post'] = new Controller\SmnycEmail();
 

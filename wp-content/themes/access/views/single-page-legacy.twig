@@ -17,7 +17,7 @@
       <div>
         <h1 class="c-header__descriptor mb-4">{{ post.title }}</h1>
 
-        {% set lead = post.get_field('field_58b480ca3081c') %} {# lead #}
+        {% set lead = post.meta('field_58b480ca3081c') %} {# lead #}
 
         {% if lead %}<div class="font-serif screen-tablet:text-large">{{ lead }}</div>{% endif %}
       </div>
@@ -32,7 +32,7 @@
       <aside>
         <nav class="c-side-nav sticky top-0 pt-1 print:hidden border-none">
           <ul>
-            {% for section in post.get_field('field_58b480f33081d') %} {# sections #}
+            {% for section in post.meta('field_58b480f33081d') %} {# sections #}
             {% if section.section_title %}
             <li class="border-none pb-0">
               <a href="#section-{{ loop.index }}">{{ section.section_title }}</a>
@@ -45,7 +45,7 @@
       {% endif %}
 
       <div class="o-content pt-2 screen-desktop:pt-0">
-        {% for section in post.get_field('field_58b480f33081d') %} {# sections #}
+        {% for section in post.meta('field_58b480f33081d') %} {# sections #}
         <section id="section-{{ loop.index }}">
           {% if section.section_title %}
           <h3 class="font-normal border-b pb-3 border-grey-light">{{ section.section_title }}</h3>

@@ -6,7 +6,7 @@
  * @author NYC Opportunity
  */
 
-// use Timber;
+use Twig\TwigFilter;
 
 /**
  * Filter Filter Hook
@@ -19,11 +19,11 @@ add_filter('timber/twig', function($twig) {
    *
    * @return  String            The html with c-checklist class added
    */
-  $twig->addFilter(new Timber\Twig_Filter('add_anyc_checklist', function($subject) {
+  $twig->addFilter(new TwigFilter('add_anyc_checklist', function($subject) {
     return preg_replace("/<ul[^>]*>/", '<ul class="c-checklist">', $subject);
   }));
 
-  $twig->addFilter(new Timber\Twig_Filter('add_ul_margin', function($subject) {
+  $twig->addFilter(new TwigFilter('add_ul_margin', function($subject) {
     return preg_replace("/<ul[^>]*>/", '<ul class="mt-3">', $subject);
   }));
 
@@ -34,7 +34,7 @@ add_filter('timber/twig', function($twig) {
    *
    * @return  String            The html with table-formatted class added
    */
-  $twig->addFilter(new Timber\Twig_Filter('add_anyc_table_formatted', function($subject) {
+  $twig->addFilter(new TwigFilter('add_anyc_table_formatted', function($subject) {
     return preg_replace("/<table[^>]*>/", '<table class="table-formatted">', $subject);
   }));
 

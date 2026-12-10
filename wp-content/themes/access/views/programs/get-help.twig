@@ -20,9 +20,9 @@
         'field_58912c1a8a9ba',
         'field_58912c1a8a984'
     ] %}
-    {% if post.get_field(method) %}
+    {% if post.meta(method) %}
     <div>
-        {{ post.get_field(method) }}
+        {{ post.meta(method) }}
     </div>
     {% endif %}
     {% endfor %}

@@ -61,15 +61,17 @@ add_filter('wp_resource_hints', function($urls, $relation_type) {
  * Context
  */
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 preload_fonts($context['language_code']);
 
-$context['posts'] = array_map(function($post) {
-    return new Controller\Programs($post);
-}, Timber::get_posts());
+$programs_query = Timber::get_posts();
 
-$context['pagination'] = Timber::get_pagination();
+$context['pagination'] = $programs_query->pagination();
+
+$context['posts'] = array_map(function($post) {
+    return Timber::get_post($post);
+}, $programs_query->to_array());
 
 $context['per_page'] = 5; // default number of results per page
 
@@ -98,7 +100,7 @@ $alerts = Timber::get_posts(array(
   'posts_per_page' => -1
 ));
 
-$context['alerts'] = array_filter($alerts, function($p) {
+$context['alerts'] = array_filter($alerts->to_array(), function($p) {
   $location = (!empty($p->custom['location']))
     ? $p->custom['location'] : [];
 

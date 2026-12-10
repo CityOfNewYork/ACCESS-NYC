@@ -29,7 +29,7 @@
 {% endif %}
 
 {% if post.custom.og_image %}
-<meta property="og:image" content="{{ post.get_field(post.custom._og_image) }}"/>
+<meta property="og:image" content="{{ post.meta('og_image') }}"/>
 <meta property="og:image:alt" content="{{ fn('get_post_meta', post.custom.og_image, '_wp_attachment_image_alt', true) }}"/>
 <meta name="twitter:image:alt" content="{{ fn('get_post_meta', post.custom.og_image, '_wp_attachment_image_alt', true) }}"/>
 {% endif %}

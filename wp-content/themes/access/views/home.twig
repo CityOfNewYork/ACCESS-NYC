@@ -19,7 +19,7 @@
         <hr class='divider border-blue'>
 
         <div class="screen-tablet:layout-columns-gutter mb-3">
-          {% for tout in post.get_field('field_58912c8ce0c05') %} {# hero_touts #}
+          {% for tout in post.meta('field_58912c8ce0c05') %} {# hero_touts #}
           <div class="o-banner__tout">
             {% if tout.title %}
             <h2 class="o-banner__tout-title">{{ tout.title }}</h2>

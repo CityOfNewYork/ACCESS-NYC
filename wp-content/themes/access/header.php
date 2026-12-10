@@ -8,6 +8,6 @@
  * @author Blue State Digital
  */
 
-$GLOBALS['timberContext'] = Timber::get_context();
+$GLOBALS['timberContext'] = Timber::context();
 
 ob_start();

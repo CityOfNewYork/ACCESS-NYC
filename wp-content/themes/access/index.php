@@ -58,7 +58,7 @@ add_filter('wp_resource_hints', function($urls, $relation_type) {
  * Context
  */
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 $template = 'index.twig';
 
@@ -67,7 +67,7 @@ $template = 'index.twig';
  * Context
  */
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 $template = 'index.twig';
 
@@ -109,7 +109,7 @@ if (is_home()) {
     return new Controller\HomepageTout($post);
   }, Timber::get_posts(array(
     'post_type' => 'homepage_tout',
-    'numberposts' => 4
+    'posts_per_page' => 4
   ))->to_array());
 
   /**
@@ -130,7 +130,7 @@ if (is_home()) {
 
   // Featured Programs
   $context['featured_programs'] = array_map(function($id) {
-    return new Controller\Programs($id);
+    return Timber::get_post($id);
   }, $context['post']->meta('featured_programs'));
 
   /**

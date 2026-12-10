@@ -69,9 +69,9 @@ add_filter('wp_resource_hints', function($urls, $relation_type) {
  * Context
  */
 
-$program = new Controller\Programs();
+$program = Timber::get_post();
 
-$context = Timber::get_context();
+$context = Timber::context();
 
 enqueue_script('single-programs');
 
@@ -127,7 +127,7 @@ if (get_field('alert')) {
     'posts_per_page' => -1
   ));
 
-  $context['alerts'] = array_filter($alerts, function($p) {
+  $context['alerts'] = array_filter($alerts->to_array(), function($p) {
     $location = (!empty($p->custom['location']))
       ? $p->custom['location'] : [];
 
