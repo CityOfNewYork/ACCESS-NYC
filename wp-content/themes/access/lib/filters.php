@@ -8,14 +8,35 @@
 
 // use Timber;
 
+/**
+ * Add the c-checklist class to <ul> tags in a string of html content
+ *
+ * @param   String  $subject  The html containing any <ul> tag
+ *
+ * @return  String            The html with c-checklist class added
+ */
 function accessnyc_add_anyc_checklist($subject) {
   return preg_replace('/<ul[^>]*>/', '<ul class="c-checklist">', $subject);
 }
 
+/**
+ * Add top margin to <ul> tags in a string of html content
+ *
+ * @param   String  $subject  The html containing any <ul> tag
+ *
+ * @return  String            The html with mt-3 class added
+ */
 function accessnyc_add_ul_margin($subject) {
   return preg_replace('/<ul[^>]*>/', '<ul class="mt-3">', $subject);
 }
 
+/**
+ * Add the numeric table class to <table> tags in a string of html content
+ *
+ * @param   String  $subject  The html containing any <table> tag
+ *
+ * @return  String            The html with table-formatted class added
+ */
 function accessnyc_add_anyc_table_formatted($subject) {
   return preg_replace('/<table[^>]*>/', '<table class="table-formatted">', $subject);
 }
